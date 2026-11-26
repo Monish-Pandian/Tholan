@@ -8,3 +8,4 @@ Versioned, auditable repository of verified government schemes and formal data s
 - `tamil_nadu/`: Verified scheme records for the initial **Student Welfare in Tamil Nadu** pilot.
 
 **Rule:** Never fabricate eligibility criteria, benefit values, scheme interactions, or Government Order (GO) references. Every record must include official URLs, GO/guideline references, academic-year validity, and verification dates.
+

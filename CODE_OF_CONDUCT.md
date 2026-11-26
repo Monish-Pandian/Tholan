@@ -22,3 +22,4 @@ Examples of unacceptable behavior include:
 ## Enforcement
 
 Project maintainers may remove, edit, or reject comments, commits, code, and other contributions that are not aligned with this Code of Conduct. Instances of abusive or unacceptable behavior may be reported to the repository maintainer (`Monish-Pandian`).
+

@@ -19,3 +19,4 @@ If you discover a security vulnerability, privacy leak (e.g., PII reaching the a
 - No API keys, credentials, or real citizen records may ever be committed to this repository.
 - Operational citizen data and JANASWARA analytical records must remain logically and structurally separated.
 - All external scheme data must be verified against official sources before entering `knowledge_base/`.
+

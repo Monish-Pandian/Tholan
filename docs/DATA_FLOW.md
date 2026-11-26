@@ -34,3 +34,4 @@ sequenceDiagram
         T->>C: No analytical record emitted
     end
 ```
+

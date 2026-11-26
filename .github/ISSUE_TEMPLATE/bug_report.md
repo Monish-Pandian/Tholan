@@ -27,3 +27,4 @@ What should happen instead (e.g., expected deterministic rule outcome or residua
 ## Environment & Context
 - OS / Python / Node version:
 - Synthetic scenario ID (if applicable):
+

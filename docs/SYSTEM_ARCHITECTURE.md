@@ -51,3 +51,4 @@ flowchart TB
 1. **Neuro-Symbolic Separation:** LLMs handle language, ambiguity, and explanation; deterministic Python code handles all eligibility rules, benefit caps, exclusions, and residual-need math.
 2. **Database Isolation:** Operational citizen sessions and JANASWARA analytical records reside in logically and structurally separated PostgreSQL stores.
 3. **Auditability:** Every eligibility verdict and policy proposal traces back to exact rule predicates, scheme versions, and anonymised aggregate IDs.
+

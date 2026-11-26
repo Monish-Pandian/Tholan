@@ -8,3 +8,4 @@ Pure Python deterministic rule evaluator that checks citizen attributes against 
 - Treats `inferred` attributes as `UNKNOWN` until explicitly confirmed.
 - Outputs auditable predicate traces showing which conditions passed, failed, or remain unverified.
 - Never uses LLMs to determine eligibility.
+

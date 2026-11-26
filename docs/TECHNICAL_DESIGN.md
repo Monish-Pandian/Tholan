@@ -42,3 +42,4 @@ Schemes are modelled declaratively with:
 - `academic_year_validity` & `payment_conditions`.
 
 The resolver selects valid non-overlapping combinations without double-counting benefits.
+

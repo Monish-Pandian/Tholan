@@ -29,3 +29,4 @@ The platform's initial pilot focuses on **Student Welfare in Tamil Nadu, India**
 - THOLAN **never** guarantees government approval or fabricates scheme eligibility.
 - JANASWARA **never** makes autonomous policy decisions; it produces traceable recommendations for human review.
 - Citizens **always** receive full THOLAN assistance even if they decline secondary analytical consent for JANASWARA.
+

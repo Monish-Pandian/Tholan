@@ -38,3 +38,4 @@ Every unmet or partially met component is diagnosed into one or more categories:
 | **4. ACCESS / FRICTION GAP** | Support exists, but barriers (missing documents, procedural complexity, digital access, delayed disbursement) prevent access. |
 
 *Note:* A `COVERAGE_GAP` reflects the **examined KB scope** and never claims that no government scheme exists anywhere outside the verified catalogue.
+

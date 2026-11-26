@@ -7,3 +7,4 @@ The **Collective Intelligence and Policy Innovation Engine** inside THOLAN. Oper
 - `aggregation/`: Consent-gated aggregation, demographic/geographic clustering, and $k$-anonymity small-group suppression.
 - `gap_analysis/`: Cross-citizen analysis of residual needs and why existing schemes fail to cover them.
 - `policy_recommendation/`: Structured, evidence-backed policy proposal generation for human expert review.
+

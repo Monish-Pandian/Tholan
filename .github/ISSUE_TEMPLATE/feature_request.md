@@ -16,3 +16,4 @@ How does this support **THOLAN** (individual assistance), **JANASWARA** (collect
 - Does this affect deterministic eligibility or residual-need logic?
 - Does this introduce new data attributes? If so, how are minimisation and consent preserved?
 - If adding a government scheme, please list official source URLs and GO references.
+

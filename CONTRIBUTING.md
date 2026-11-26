@@ -21,3 +21,4 @@ Thank you for your interest in contributing to **THOLAN** and **JANASWARA**. Bec
 
 - Use the **Bug Report** template for technical defects or rule-engine inaccuracies.
 - Use the **Feature Request** template for new modules, evaluation metrics, or verified scheme additions.
+

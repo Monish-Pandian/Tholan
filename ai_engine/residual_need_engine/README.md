@@ -8,3 +8,4 @@ Implements THOLAN's core research contribution:
 - Assigns explicit categorical coverage states for non-monetary components (e.g., laptops).
 - Separates **nominal coverage** from **actual access status** (missing documents, application status, unverified attributes) without invented friction percentages.
 - Classifies unmet needs into the four diagnostic categories (`COVERAGE_GAP`, `EXCLUSION_GAP`, `ADEQUACY_GAP`, `ACCESS_FRICTION_GAP`) while recording the exact KB scope examined.
+

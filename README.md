@@ -199,3 +199,4 @@ Contributions, research collaborations, and verified scheme documentation review
 
 This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.  
 Built with a commitment to transparent, human-centred civic AI.
+

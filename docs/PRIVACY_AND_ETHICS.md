@@ -27,3 +27,4 @@ JANASWARA suppresses demographic or geographic slices that fall below a minimum 
 - **Fact Provenance:** The system explicitly distinguishes `confirmed`, `citizen_reported`, `inferred`, and `unknown` attributes, never presenting AI inferences as verified facts.
 - **No Automated Decisions:** THOLAN never guarantees scheme approval; JANASWARA never enacts policy. All policy proposals are decision-support briefs for human experts and government authorities.
 - **Synthetic Data Labelling:** All benchmark and test scenarios are explicitly labelled synthetic and never presented as real population statistics.
+

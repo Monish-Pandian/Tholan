@@ -10,3 +10,4 @@ Implements THOLAN's **Hybrid Neuro-Symbolic Architecture**, combining neural lan
 - `residual_need_engine/`: Component-level residual-need computation and 4-category gap diagnosis.
 
 **Invariant:** LLMs never independently decide eligibility or calculate benefits.
+

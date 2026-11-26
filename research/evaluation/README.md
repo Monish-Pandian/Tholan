@@ -9,3 +9,4 @@ Implements reproducible evaluation pipelines measuring:
 - Eligibility accuracy and False-Positive Eligibility Rate.
 - Residual-need classification accuracy and component coverage error.
 - Evidence traceability score and expert proposal assessment rubrics.
+

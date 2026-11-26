@@ -9,3 +9,4 @@ Synthesises traceable, structured policy proposals for human experts and governm
 3. Implementation improvements (for `ACCESS_FRICTION_GAP`s).
 
 Every proposal includes problem statement, anonymised evidence, existing scheme analysis, residual-need categories, target beneficiaries, expected impact, outcome indicators, feasibility/risks, and traceable source IDs.
+

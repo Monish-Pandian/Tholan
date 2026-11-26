@@ -8,3 +8,4 @@ Deterministic module that maps extracted `NeedComponent`s to verified schemes in
 - Scheme stacking rules and shared benefit caps (`stacking_group`, `annual_cap_group`).
 - Purpose restrictions, academic-year validity, and payment conditions.
 - Prevention of double-counting across overlapping benefits.
+

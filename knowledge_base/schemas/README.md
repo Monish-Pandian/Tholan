@@ -8,3 +8,4 @@ Defines the formal structure for:
 - Deterministic eligibility rule ASTs and 3-valued logic operators.
 - Multi-scheme interaction rules (exclusions, stacking groups, annual caps).
 - Mandatory provenance metadata (GO reference, official URL, verification date, academic year).
+

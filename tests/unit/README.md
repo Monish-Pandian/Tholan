@@ -8,3 +8,4 @@ Deterministic unit tests covering:
 - Mutual exclusions, stacking limits, and benefit caps (zero double-counting).
 - Quantitative residual-need calculation and categorical coverage states.
 - Consent separation and PII-stripping invariants.
+
