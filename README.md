@@ -94,10 +94,10 @@ flowchart LR
 THOLAN uses a **Hybrid Neuro-Symbolic Architecture** that separates language understanding from deterministic policy reasoning:
 
 - **Neural Layer (LLM + NLP):** Handles Tamil/English conversational interaction, structured need extraction, missing-attribute follow-up questions, and grounded natural-language explanations.
-- **Symbolic Layer (Deterministic Python Engine):** Executes auditable eligibility rules, resolves multi-scheme interactions (exclusions, stacking, caps), computes component-level residual need, and classifies diagnostic gaps.
-- **JANASWARA Layer (Analytics & Policy Synthesis):** Aggregates consented residual-need vectors, enforces $k$-anonymity / small-group suppression, and synthesises traceable policy proposals.
+- **Symbolic Layer (Deterministic JavaScript Engine):** Pure ES Module JavaScript executes auditable 3-valued eligibility rules, resolves multi-scheme interactions (exclusions, stacking, caps), computes integer-safe component-level residual need, and classifies diagnostic gaps.
+- **JANASWARA Layer (Analytics & Policy Synthesis):** Isolated Node.js worker using MongoDB Aggregation Pipelines aggregates consented residual-need vectors, enforces $k$-anonymity / small-group suppression, and synthesises traceable policy proposals.
 
-For detailed diagrams and data flows, see [System Architecture](docs/SYSTEM_ARCHITECTURE.md) and [Data Flow](docs/DATA_FLOW.md).
+For detailed diagrams, data flows, and database schema specifications, see [System Architecture](docs/SYSTEM_ARCHITECTURE.md), [Data Flow](docs/DATA_FLOW.md), and [Phase 2 Database Schema](docs/PHASE_2_DATABASE_SCHEMA.md).
 
 ---
 
@@ -133,11 +133,11 @@ Every scheme record in the knowledge base will include official names, departmen
 
 | Layer | Planned Technologies |
 | :--- | :--- |
-| **Frontend** | React.js, Bootstrap (responsive, accessible bilingual UI) |
-| **Backend** | Python, FastAPI |
-| **Database** | PostgreSQL (separated operational and analytical stores) |
-| **AI / ML** | LLM with structured JSON outputs, Tamil/English NLP, deterministic Python rule engine |
-| **Analytics** | Pandas, Python-based statistical analysis and visualisation |
+| **Frontend** | React.js, Vite, Bootstrap (responsive, accessible bilingual UI) |
+| **Backend** | Node.js, Express.js (plain JavaScript ES Modules), JWT, REST APIs |
+| **Database & Validation** | MongoDB, Mongoose (isolated operational & analytical DBs), Zod |
+| **AI / Rule Engines** | LLM APIs with structured JSON outputs, deterministic plain JS rule & residual-need engines |
+| **Analytics** | MongoDB Aggregation Pipelines & Node.js batch worker (Python only if measurably required later) |
 
 ---
 
@@ -169,7 +169,7 @@ We will evaluate the system on an initial benchmark of **20 carefully designed s
 | Phase | Milestone | Status |
 | :--- | :--- | :--- |
 | **Phase 0** | Architecture definition & repository initialization | **In Development** |
-| **Phase 1** | Verified Tamil Nadu student welfare KB & Pydantic schemas | **Planned** |
+| **Phase 1** | Verified Tamil Nadu student welfare KB & Zod/Mongoose schemas | **Planned** |
 | **Phase 2** | Deterministic rule engine, interaction resolver & residual-need engine | **Planned** |
 | **Phase 3** | 20-scenario synthetic evaluation benchmark & baseline comparisons | **Planned** |
 | **Phase 4** | Tamil/English neural NLU & multi-turn dialogue manager | **Planned** |

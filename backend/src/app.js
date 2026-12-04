@@ -1,0 +1,65 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import { createApiRateLimiter } from './middleware/rateLimiter.js';
+import { createRequestLogger } from './middleware/requestLogger.js';
+import { notFoundHandler } from './middleware/notFound.js';
+import { createErrorHandler } from './middleware/errorHandler.js';
+import { createHealthService } from './services/health.service.js';
+import { createApiV1Router } from './routes/index.js';
+
+/**
+ * Creates and configures the Express application instance without binding a network port.
+ * @param {{
+ *   config: {
+ *     NODE_ENV: string,
+ *     CORS_ORIGIN: string,
+ *     RATE_LIMIT_WINDOW_MS: number,
+ *     RATE_LIMIT_MAX: number
+ *   },
+ *   logger: ReturnType<import('./utils/logger.js').createLogger>,
+ *   getDatabaseStatus: () => { operational: string, analytical: string }
+ * }} deps
+ * @returns {import('express').Express}
+ */
+export function createApp({ config, logger, getDatabaseStatus }) {
+  const app = express();
+
+  app.disable('x-powered-by');
+  app.use(helmet());
+
+  const allowedOrigins = config.CORS_ORIGIN.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      credentials: true
+    })
+  );
+
+  app.use(
+    createApiRateLimiter({
+      windowMs: config.RATE_LIMIT_WINDOW_MS,
+      max: config.RATE_LIMIT_MAX
+    })
+  );
+
+  app.use(express.json({ limit: '64kb' }));
+  app.use(createRequestLogger(logger));
+
+  const healthService = createHealthService({ getDatabaseStatus });
+  app.use('/api/v1', createApiV1Router({ healthService }));
+
+  app.use(notFoundHandler);
+  app.use(createErrorHandler({ logger, nodeEnv: config.NODE_ENV }));
+
+  return app;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "tholan-backend",
+  "version": "0.1.0",
+  "description": "THOLAN + JANASWARA Express.js backend foundation (ESM JavaScript)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test ../tests/unit/backend.foundation.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "zod": "^3.24.2"
+  }
+}

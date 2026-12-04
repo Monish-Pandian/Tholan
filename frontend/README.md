@@ -1,9 +1,26 @@
 # Frontend (`frontend/`)
 
-**Status:** Planned
+**Status:** Phase 1 Foundation Implemented (Vite + React + Bootstrap Landing & Health Status)
 
 ## Responsibility
-Provides the responsive, accessible **React.js + Bootstrap** user interface for both:
-- **THOLAN Citizen Interface:** Bilingual (Tamil and English) text and voice conversation view, dual-consent controls, transparent eligibility breakdown, missing document checklists, and component-level residual-need visualisation.
-- **JANASWARA Policy Dashboard:** Aggregate residual-need heatmaps, diagnostic gap distributions, and traceable policy proposal review views for human researchers and policymakers.
+Provides the **React.js + Vite + Bootstrap** user interface in **plain JavaScript (ES Modules)**:
+- **Phase 1 (Implemented):** Clean landing page displaying THOLAN, REST `apiClient`/`healthService`, `useHealthStatus` hook, and live `HealthStatusCard` backed by `GET /api/v1/health`.
+- **Planned (Later Phases):** Bilingual (Tamil and English) citizen conversation view, dual-consent controls, transparent eligibility breakdown, residual-need visualisation, and JANASWARA Policy Dashboard.
 
+## Structure
+```text
+frontend/
+├── package.json
+├── vite.config.js
+├── index.html
+└── src/
+    ├── main.jsx
+    ├── App.jsx
+    ├── assets/styles.css
+    ├── components/HealthStatusCard.jsx
+    ├── hooks/useHealthStatus.js
+    ├── pages/LandingPage.jsx
+    └── services/
+        ├── apiClient.js
+        └── healthService.js
+```
