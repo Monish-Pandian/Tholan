@@ -28,11 +28,40 @@ export class ValidationError extends AppError {
   }
 }
 
+export class UnauthorizedError extends AppError {
+  /**
+   * @param {string} [message='Authentication required']
+   */
+  constructor(message = 'Authentication required') {
+    super(message, 401, 'AUTHENTICATION_REQUIRED');
+  }
+}
+
+export class ForbiddenError extends AppError {
+  /**
+   * @param {string} [message='Insufficient permissions']
+   */
+  constructor(message = 'Insufficient permissions') {
+    super(message, 403, 'FORBIDDEN');
+  }
+}
+
 export class NotFoundError extends AppError {
   /**
    * @param {string} [message='Resource not found']
    */
   constructor(message = 'Resource not found') {
     super(message, 404, 'NOT_FOUND');
+  }
+}
+
+export class ConflictError extends AppError {
+  /**
+   * @param {string} [message='Resource state conflict']
+   * @param {string} [code='CONFLICT']
+   * @param {unknown} [details=null]
+   */
+  constructor(message = 'Resource state conflict', code = 'CONFLICT', details = null) {
+    super(message, 409, code, details);
   }
 }

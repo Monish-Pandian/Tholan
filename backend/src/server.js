@@ -2,6 +2,7 @@ import http from 'node:http';
 import { loadEnv } from './config/env.js';
 import { createLogger } from './utils/logger.js';
 import { createDatabaseManager } from './database/connections.js';
+import { createOperationalModels } from './database/operationalModels.js';
 import { createApp } from './app.js';
 
 async function bootstrap() {
@@ -16,10 +17,18 @@ async function bootstrap() {
 
   await dbManager.connectAll();
 
+  const operationalConnection = dbManager.getOperationalConnection();
+  const operationalModels = operationalConnection
+    ? createOperationalModels(operationalConnection)
+    : null;
+
   const app = createApp({
     config,
     logger,
-    getDatabaseStatus: dbManager.getStatus
+    getDatabaseStatus: dbManager.getStatus,
+    operationalConnection,
+    operationalModels,
+    supportsTransactions: dbManager.supportsOperationalTransactions
   });
 
   const server = http.createServer(app);

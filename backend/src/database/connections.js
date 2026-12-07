@@ -121,10 +121,29 @@ export function createDatabaseManager({
     await Promise.all(closePromises);
   }
 
+  /**
+   * Checks whether the operational MongoDB deployment supports multi-document transactions
+   * (requires a replica set or mongos, not standalone mongod).
+   * @returns {Promise<boolean>}
+   */
+  async function supportsOperationalTransactions() {
+    const conn = state.operational.connection;
+    if (!conn || conn.readyState !== 1 || !conn.db) {
+      return false;
+    }
+    try {
+      const hello = await conn.db.admin().command({ hello: 1 });
+      return Boolean(hello?.setName || hello?.msg === 'isdbgrid');
+    } catch {
+      return false;
+    }
+  }
+
   return Object.freeze({
     connectAll,
     getStatus,
     closeAll,
+    supportsOperationalTransactions,
     getOperationalConnection: () => state.operational.connection,
     getAnalyticalConnection: () => state.analytical.connection
   });

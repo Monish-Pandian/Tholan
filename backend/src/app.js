@@ -6,6 +6,8 @@ import { createRequestLogger } from './middleware/requestLogger.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { createErrorHandler } from './middleware/errorHandler.js';
 import { createHealthService } from './services/health.service.js';
+import { createNeedComponentService } from './modules/needComponents/needComponent.service.js';
+import { createSchemeService } from './modules/schemes/scheme.service.js';
 import { createApiV1Router } from './routes/index.js';
 
 /**
@@ -18,11 +20,27 @@ import { createApiV1Router } from './routes/index.js';
  *     RATE_LIMIT_MAX: number
  *   },
  *   logger: ReturnType<import('./utils/logger.js').createLogger>,
- *   getDatabaseStatus: () => { operational: string, analytical: string }
+ *   getDatabaseStatus: () => { operational: string, analytical: string },
+ *   operationalConnection?: import('mongoose').Connection | null,
+ *   operationalModels?: ReturnType<import('./database/operationalModels.js').createOperationalModels> | null,
+ *   supportsTransactions?: () => Promise<boolean>,
+ *   authMiddleware?: import('express').RequestHandler
  * }} deps
  * @returns {import('express').Express}
  */
-export function createApp({ config, logger, getDatabaseStatus }) {
+export function createApp({
+  config,
+  logger,
+  getDatabaseStatus,
+  operationalConnection = null,
+  operationalModels = null,
+  supportsTransactions = async () => false,
+  authMiddleware
+}) {
+  if (authMiddleware && config.NODE_ENV !== 'test') {
+    throw new Error('Injected authMiddleware is strictly forbidden outside test environments');
+  }
+
   const app = express();
 
   app.disable('x-powered-by');
@@ -56,7 +74,26 @@ export function createApp({ config, logger, getDatabaseStatus }) {
   app.use(createRequestLogger(logger));
 
   const healthService = createHealthService({ getDatabaseStatus });
-  app.use('/api/v1', createApiV1Router({ healthService }));
+  const needComponentService = operationalModels
+    ? createNeedComponentService({ NeedComponent: operationalModels.NeedComponent })
+    : undefined;
+  const schemeService = operationalModels
+    ? createSchemeService({
+        ...operationalModels,
+        operationalConnection,
+        supportsTransactions
+      })
+    : undefined;
+
+  app.use(
+    '/api/v1',
+    createApiV1Router({
+      healthService,
+      needComponentService,
+      schemeService,
+      authMiddleware
+    })
+  );
 
   app.use(notFoundHandler);
   app.use(createErrorHandler({ logger, nodeEnv: config.NODE_ENV }));
