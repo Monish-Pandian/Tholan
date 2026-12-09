@@ -2,6 +2,7 @@ import { ForbiddenError, UnauthorizedError } from '../utils/errors.js';
 
 export const CURATOR_OR_ADMIN_ROLES = Object.freeze(['KB_CURATOR', 'ADMIN']);
 export const REVIEWER_OR_ADMIN_ROLES = Object.freeze(['KB_REVIEWER', 'ADMIN']);
+export const CITIZEN_OR_ADMIN_ROLES = Object.freeze(['CITIZEN', 'ADMIN']);
 export const PRIVILEGED_KB_ROLES = Object.freeze([
   'KB_CURATOR',
   'KB_REVIEWER',

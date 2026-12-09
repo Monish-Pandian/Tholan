@@ -8,6 +8,7 @@ import { createErrorHandler } from './middleware/errorHandler.js';
 import { createHealthService } from './services/health.service.js';
 import { createNeedComponentService } from './modules/needComponents/needComponent.service.js';
 import { createSchemeService } from './modules/schemes/scheme.service.js';
+import { createCitizenService } from './modules/citizens/citizen.service.js';
 import { createApiV1Router } from './routes/index.js';
 
 /**
@@ -84,6 +85,15 @@ export function createApp({
         supportsTransactions
       })
     : undefined;
+  const citizenService = operationalModels
+    ? createCitizenService({
+        CitizenProfile: operationalModels.CitizenProfile,
+        CitizenNeedProfile: operationalModels.CitizenNeedProfile,
+        NeedComponent: operationalModels.NeedComponent,
+        operationalConnection,
+        supportsTransactions
+      })
+    : undefined;
 
   app.use(
     '/api/v1',
@@ -91,6 +101,7 @@ export function createApp({
       healthService,
       needComponentService,
       schemeService,
+      citizenService,
       authMiddleware
     })
   );

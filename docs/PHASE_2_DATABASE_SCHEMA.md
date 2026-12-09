@@ -94,6 +94,8 @@ export const exampleNeedComponent = {
 
 ### 3.2 `CitizenProfile` (Independent Collection: `citizen_profiles`)
 
+> For the detailed Stage 2 field-by-field privacy analysis, provenance envelope, conflict resolution, and index specification, see [Phase 2 Stage 2 Citizen Schema](PHASE_2_STAGE_2_CITIZEN_SCHEMA.md).
+
 Stores citizen demographic/eligibility attributes separately from specific need requests, enforcing epistemic provenance on every attribute.
 
 - **Key Fields & Types:**
@@ -678,7 +680,7 @@ Phase 2 will be implemented incrementally in five gated stages:
    - `Scheme`
    - `SchemeVersion`
    - `SchemeSource`
-2. **Stage 2 — Citizen Data**
+2. **Stage 2 — Citizen Data** *(Detailed Design: [PHASE_2_STAGE_2_CITIZEN_SCHEMA.md](PHASE_2_STAGE_2_CITIZEN_SCHEMA.md))*
    - `CitizenProfile`
    - `CitizenNeedProfile` *(plus `Conversation` / `ConversationTurn` when dialogue persistence begins)*
 3. **Stage 3 — Scheme Interactions & Governance**
